@@ -1,24 +1,33 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1280px;height:720px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#000}
-.wrap{position:relative;width:1280px;height:720px}
-svg{position:absolute;inset:0}
-.txt{position:absolute;left:60px;top:70px}
-.big{font-weight:900;font-size:230px;line-height:.85;letter-spacing:-6px;color:#fff;
- text-shadow:0 0 0 #000,8px 8px 0 #ff2f92,16px 16px 0 #1a0033, 0 0 40px rgba(255,80,180,.6)}
-.chap{display:inline-block;margin-top:34px;background:#ffd400;color:#14001f;font-weight:900;
- font-size:92px;padding:6px 30px 10px;transform:rotate(-3deg);letter-spacing:-2px;
- box-shadow:10px 10px 0 #14001f}
-.tag{position:absolute;right:50px;top:50px;background:#14001f;color:#fff;font-weight:800;font-size:44px;
- padding:10px 26px;border:5px solid #24e5ff;border-radius:14px;transform:rotate(4deg)}
-.num{position:absolute;right:70px;bottom:40px;font-weight:900;font-size:260px;line-height:1;color:#24e5ff;
- -webkit-text-stroke:10px #14001f;paint-order:stroke fill;text-shadow:12px 12px 0 #14001f}
-.bg{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;object-position:50% 60%;filter:saturate(1.25) contrast(1.08)}
-.shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,0,30,.55) 0%,rgba(10,0,30,.15) 45%,rgba(0,0,0,0) 60%),linear-gradient(0deg,rgba(10,0,30,.35),rgba(0,0,0,0) 35%)}
-.big{-webkit-text-stroke:6px #14001f;paint-order:stroke fill}
+.wrap{position:relative;width:1280px;height:720px;overflow:hidden}
+.bg{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;object-position:62% 60%;
+ filter:saturate(1.15) contrast(1.12) brightness(.95)}
+.grade{position:absolute;inset:0;
+ background:linear-gradient(90deg,rgba(4,12,24,.92) 0%,rgba(4,12,24,.7) 30%,rgba(4,12,24,.0) 58%),
+ linear-gradient(0deg,rgba(4,12,24,.55) 0%,rgba(0,0,0,0) 30%);}
+.left{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;padding:10px 22px;border-radius:999px;
+ background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);
+ color:#fff;font-weight:600;font-size:24px;letter-spacing:4px;text-transform:uppercase}
+.dot{width:12px;height:12px;border-radius:50%;background:#2ef0d0;box-shadow:0 0 14px #2ef0d0}
+.title{margin-top:26px;color:#fff;font-weight:900;font-size:190px;line-height:.86;letter-spacing:-7px}
+.sub{margin-top:30px;display:flex;align-items:center;gap:22px}
+.line{width:70px;height:4px;background:#2ef0d0}
+.kap{color:#fff;font-weight:300;font-size:44px;letter-spacing:14px;text-transform:uppercase}
+.kap b{font-weight:800;color:#2ef0d0}
+.num{position:absolute;right:56px;bottom:20px;font-weight:900;font-size:300px;line-height:.9;letter-spacing:-12px;
+ color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.9);text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.lang{position:absolute;right:56px;top:46px;color:#fff;font-weight:700;font-size:22px;letter-spacing:6px;
+ padding:10px 18px;border:1.5px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(4,12,24,.35)}
 </style></head><body><div class="wrap">
-<img class="bg" src="hintergrund.webp"><div class="shade"></div>
-<div class="tag">🇩🇪 DEUTSCH</div>
-<div class="txt"><div class="big">GTA 6</div><div class="chap">KAPITEL 1</div></div>
-<div class="num">#1</div>
+<img class="bg" src="hintergrund.webp"><div class="grade"></div>
+<div class="left">
+ <div class="pill"><span class="dot"></span>Let's Play</div>
+ <div class="title">GTA 6</div>
+ <div class="sub"><span class="line"></span><span class="kap">Kapitel <b>1</b></span></div>
+</div>
+<div class="lang">DEUTSCH</div>
+<div class="num">01</div>
 </div></body></html>
