@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#000}
+.wrap{position:relative;width:1280px;height:720px}
+svg{position:absolute;inset:0}
+.txt{position:absolute;left:60px;top:70px}
+.big{font-weight:900;font-size:230px;line-height:.85;letter-spacing:-6px;color:#fff;
+ text-shadow:0 0 0 #000,8px 8px 0 #ff2f92,16px 16px 0 #1a0033, 0 0 40px rgba(255,80,180,.6)}
+.chap{display:inline-block;margin-top:34px;background:#ffd400;color:#14001f;font-weight:900;
+ font-size:92px;padding:6px 30px 10px;transform:rotate(-3deg);letter-spacing:-2px;
+ box-shadow:10px 10px 0 #14001f}
+.tag{position:absolute;right:50px;top:50px;background:#14001f;color:#fff;font-weight:800;font-size:44px;
+ padding:10px 26px;border:5px solid #24e5ff;border-radius:14px;transform:rotate(4deg)}
+.num{position:absolute;right:70px;bottom:40px;font-weight:900;font-size:260px;line-height:1;color:#24e5ff;
+ -webkit-text-stroke:10px #14001f;paint-order:stroke fill;text-shadow:12px 12px 0 #14001f}
+</style></head><body><div class="wrap">
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#2a0a5e"/><stop offset=".45" stop-color="#c2187a"/>
+   <stop offset=".75" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffc15e"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff27a"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ff6aa8"/><stop offset="1" stop-color="#3a0d6b"/></linearGradient>
+  <clipPath id="sc"><circle cx="830" cy="470" r="230"/></clipPath>
+ </defs>
+ <rect width="1280" height="720" fill="url(#sky)"/>
+ <g clip-path="url(#sc)"><rect x="560" y="230" width="540" height="300" fill="url(#sun)"/>
+  <g fill="url(#sky)"><rect x="560" y="440" width="540" height="10"/><rect x="560" y="470" width="540" height="14"/>
+  <rect x="560" y="500" width="540" height="18"/></g></g>
+ <!-- skyline -->
+ <g fill="#3b0b55">
+  <rect x="440" y="390" width="60" height="150"/><rect x="505" y="340" width="45" height="200"/>
+  <rect x="555" y="410" width="70" height="130"/><rect x="980" y="360" width="55" height="180"/>
+  <rect x="1040" y="300" width="70" height="240"/><rect x="1115" y="380" width="50" height="160"/>
+  <rect x="1170" y="330" width="60" height="210"/><rect x="1235" y="400" width="45" height="140"/>
+ </g>
+ <rect y="520" width="1280" height="200" fill="url(#sea)"/>
+ <g stroke="#ffd0e6" stroke-opacity=".5" stroke-width="4">
+  <line x1="650" y1="548" x2="1010" y2="548"/><line x1="700" y1="580" x2="960" y2="580"/>
+  <line x1="740" y1="612" x2="920" y2="612"/></g>
+ <!-- palms -->
+ <g fill="#14001f">
+  <path d="M40 720 C70 560 90 460 150 330 L162 336 C108 470 92 570 78 720Z"/>
+  <path d="M156 330 C90 290 30 300 -10 340 C40 320 90 320 150 345Z"/>
+  <path d="M156 330 C120 260 60 230 10 240 C70 260 110 290 150 340Z"/>
+  <path d="M156 330 C190 260 250 240 300 250 C240 270 200 300 162 342Z"/>
+  <path d="M156 330 C220 300 290 310 330 360 C270 335 210 335 160 345Z"/>
+  <path d="M156 330 C150 270 170 220 210 190 C185 240 175 290 162 340Z"/>
+  <path d="M1230 720 C1215 600 1200 520 1160 420 L1172 414 C1212 510 1232 600 1262 720Z"/>
+  <path d="M1166 416 C1210 370 1260 370 1290 400 C1250 390 1210 395 1170 425Z"/>
+  <path d="M1166 416 C1130 370 1080 360 1040 380 C1090 385 1130 400 1162 428Z"/>
+  <path d="M1166 416 C1170 360 1200 330 1240 320 C1210 350 1190 385 1172 424Z"/>
+ </g>
+ <rect width="1280" height="720" fill="none" stroke="#14001f" stroke-width="0"/>
+</svg>
+<div class="tag">🇩🇪 DEUTSCH</div>
+<div class="txt"><div class="big">GTA 6</div><div class="chap">KAPITEL 1</div></div>
+<div class="num">#1</div>
+</div></body></html>
