@@ -1,0 +1,44 @@
+@echo off
+title YouTube-Clipper - Installation
+echo.
+echo === YouTube-Clipper wird eingerichtet ===
+echo.
+
+set PY=
+where py >nul 2>nul && set PY=py
+if not defined PY (
+  python --version >nul 2>nul && set PY=python
+)
+if not defined PY (
+  echo Python fehlt - wird installiert ...
+  winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
+  echo.
+  echo Python wurde installiert. Bitte dieses Fenster SCHLIESSEN
+  echo und installieren.bat noch einmal starten.
+  pause
+  exit /b
+)
+
+where ffmpeg >nul 2>nul
+if errorlevel 1 (
+  echo ffmpeg fehlt - wird installiert ...
+  winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements
+  echo.
+  echo ffmpeg wurde installiert. Bitte dieses Fenster SCHLIESSEN
+  echo und installieren.bat noch einmal starten.
+  pause
+  exit /b
+)
+
+echo Python und ffmpeg sind da. Jetzt kommen die Python-Pakete ...
+%PY% -m pip install --upgrade pip
+%PY% -m pip install -r "%~dp0requirements.txt"
+if errorlevel 1 (
+  echo.
+  echo FEHLER bei der Installation der Pakete. Bitte die Meldung oben ansehen.
+  pause
+  exit /b 1
+)
+echo.
+echo === Fertig! Jetzt clips_erstellen.bat starten. ===
+pause
