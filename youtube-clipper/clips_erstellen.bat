@@ -12,6 +12,17 @@ rem   --layout blur    blur (ganzes Bild + unscharfer Rand) / crop (Mitte aussch
 rem   --gpu            NVIDIA-Grafikkarte benutzen (viel schneller)
 set "OPTIONEN=--clips 5 --mode auto --layout blur"
 
+if not exist "%~dp0clipper.py" (
+  echo.
+  echo FEHLER: clipper.py liegt nicht neben dieser Datei.
+  echo Du hast die Datei wahrscheinlich direkt in der ZIP geoeffnet.
+  echo Bitte: Rechtsklick auf die ZIP - "Alle extrahieren..." - dann im
+  echo entpackten Ordner youtube-clipper die .bat-Datei starten.
+  echo.
+  pause
+  exit /b 1
+)
+
 set PY=python
 where py >nul 2>nul && set PY=py
 
