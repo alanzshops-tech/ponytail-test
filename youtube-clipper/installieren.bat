@@ -23,14 +23,16 @@ where ffmpeg >nul 2>nul
 if errorlevel 1 (
   echo ffmpeg fehlt - wird installiert ...
   winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements
-  echo.
-  echo ffmpeg wurde installiert. Bitte dieses Fenster SCHLIESSEN
-  echo und installieren.bat noch einmal starten.
-  pause
-  exit /b
+  if errorlevel 1 (
+    echo.
+    echo ffmpeg konnte nicht installiert werden. Bitte die Meldung oben ansehen.
+    pause
+    exit /b 1
+  )
+  echo ffmpeg wurde installiert.
 )
 
-echo Python und ffmpeg sind da. Jetzt kommen die Python-Pakete ...
+echo Jetzt kommen die Python-Pakete ...
 %PY% -m pip install --upgrade pip
 %PY% -m pip install -r "%~dp0requirements.txt"
 if errorlevel 1 (

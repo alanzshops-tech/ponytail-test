@@ -36,11 +36,35 @@ def die(msg: str) -> None:
     sys.exit(1)
 
 
+def _ffmpeg_dirs() -> list[Path]:
+    """Übliche Installationsorte unter Windows (winget, choco, scoop, manuell)."""
+    dirs: list[Path] = [Path(__file__).parent / "ffmpeg" / "bin", Path(__file__).parent]
+    local = os.environ.get("LOCALAPPDATA")
+    if local:
+        dirs.append(Path(local) / "Microsoft" / "WinGet" / "Links")
+        pkgs = Path(local) / "Microsoft" / "WinGet" / "Packages"
+        if pkgs.is_dir():
+            dirs += sorted(pkgs.glob("*FFmpeg*/*/bin"), reverse=True)
+    for root in (os.environ.get("ProgramFiles"), os.environ.get("ProgramData"), "C:\\"):
+        if root:
+            dirs += [Path(root) / "ffmpeg" / "bin", Path(root) / "chocolatey" / "bin"]
+    home = Path.home()
+    dirs += [home / "scoop" / "shims", home / "ffmpeg" / "bin"]
+    return dirs
+
+
 def need_ffmpeg() -> None:
-    for tool in ("ffmpeg", "ffprobe"):
-        if shutil.which(tool) is None:
-            die(f"{tool} wurde nicht gefunden. Bitte zuerst installieren.bat ausführen "
-                "und danach ein NEUES Fenster öffnen.")
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return
+    for d in _ffmpeg_dirs():
+        if (d / "ffmpeg.exe").exists() and (d / "ffprobe.exe").exists():
+            os.environ["PATH"] = str(d) + os.pathsep + os.environ.get("PATH", "")
+            print(f"ffmpeg gefunden in: {d}")
+            return
+    die("ffmpeg wurde nicht gefunden.\n"
+        "Bitte zuerst installieren.bat starten (oder in der PowerShell:\n"
+        "  winget install -e --id Gyan.FFmpeg\n"
+        ") und danach clips_erstellen.bat noch einmal starten.")
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
